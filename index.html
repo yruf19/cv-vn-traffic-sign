@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phân loại biển báo giao thông · Chạy trên trình duyệt</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="identity">
+        <span class="mark" aria-hidden="true">◇</span>
+        <span>Nhận diện biển báo</span>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <h1>Phân loại biển báo giao thông</h1>
+    </div>
+    <div class="workspace">
+      <section class="panel upload" aria-labelledby="upload-heading">
+        <div class="panel-heading">
+          <h2 id="upload-heading">Ảnh đầu vào</h2>
+          <output id="count" class="count" aria-label="Số ảnh đã chọn">0 / 5</output>
+        </div>
+        <div id="drop" class="drop">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <input id="files" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+          <button id="choose" class="pick" type="button">Chọn ảnh</button>
+          <p>hoặc kéo thả vào đây</p>
+          <p>JPG, PNG, WebP · tối đa 10 MB mỗi ảnh</p>
+        </div>
+        <p id="file-notice" class="notice" role="status" hidden></p>
+        <ul id="queue" class="queue" aria-label="Ảnh đã chọn"></ul>
+        <div class="upload-actions">
+          <button id="run" class="primary-action" type="button" disabled>
+            <span id="run-label">Phân loại ảnh</span> <span aria-hidden="true">→</span>
+          </button>
+          <button id="samples" class="secondary-action" type="button">Dùng ảnh mẫu</button>
+        </div>
+      </section>
+      <section class="results" aria-labelledby="results-heading">
+        <div class="results-heading">
+          <h2 id="results-heading">Kết quả theo ảnh</h2>
+        </div>
+        <p id="empty" class="panel empty" role="status">Chọn một ảnh hoặc dùng ảnh mẫu để xem kết quả.</p>
+        <div id="results" class="result-list" aria-live="polite"></div>
+        <p id="results-note" class="results-note" hidden>Phần trăm là điểm softmax của nhãn được chọn trên từng ảnh.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+    "model_name": "Traffic Sign CNN",
+    "class_names": [
+        "Chi_dan",
+        "bien_phu",
+        "cam",
+        "hieu_lenh",
+        "nguy_hiem"
+    ],
+    "num_classes": 5,
+    "input_name": "images",
+    "output_name": "logits",
+    "input_shape": [
+        1,
+        3,
+        224,
+        224
+    ],
+    "input_dtype": "float32",
+    "input_layout": "NCHW",
+    "preprocessing": {
+        "color_mode": "RGB",
+        "resize": [
+            224,
+            224
+        ],
+        "preserve_aspect_ratio": true,
+        "interpolation": "bilinear",
+        "padding": "center",
+        "padding_value": 0,
+        "pixel_range": [
+            0.0,
+            1.0
+        ],
+        "exif_transpose": true
+    },
+    "output_type": "logits"
+}
